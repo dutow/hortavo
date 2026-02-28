@@ -1,0 +1,21 @@
+= form_with model: family, class: "form" do |f|
+  - if family.errors.any?
+    .error-messages
+      ul
+        - family.errors.full_messages.each do |msg|
+          li = msg
+
+  fieldset
+    legend Family Details
+
+    .form-group
+      = f.label :description
+      = f.text_area :description, rows: 4
+
+    .form-group
+      = f.label :rotation_notes, "Rotation Notes"
+      = f.text_area :rotation_notes, rows: 3, placeholder: "e.g. 3-year rotation recommended..."
+
+  .form-actions
+    = f.submit "Save", class: "btn btn--primary"
+    = link_to "Cancel", plant_family_path(family), class: "btn btn--secondary"

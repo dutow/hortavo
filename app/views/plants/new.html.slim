@@ -1,0 +1,14 @@
+.smart-create
+  h1 Add to Plant Database
+
+  .smart-create__search
+    label.smart-create__label What are you adding?
+    input.search-input type="search" placeholder="e.g. Tomato San Marzano, Cucumber Black Beauty..." autocomplete="off" data-controller="search" data-search-url-value=search_plants_path data-search-frame-value="plant_search_results" data-action="input->search#submit"
+
+  turbo-frame id="plant_search_results"
+    .empty-state
+      p Start typing to search existing plants and varieties.
+
+  turbo-frame id="plant_form"
+    - if params[:name].present?
+      = render "form", plant: @plant

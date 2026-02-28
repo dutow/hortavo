@@ -1,0 +1,30 @@
+.names-management
+  h3 Names
+  - if names.any?
+    .names-list
+      - names.each do |n|
+        .names-list__item
+          span.names-list__name = n.name
+          span.lang-tag = n.language
+          - if n.is_primary
+            span.names-list__badge Primary
+          - else
+            = button_to "Set primary", primary_url_helper.call(n), method: :patch, class: "btn btn--secondary btn--small"
+          = button_to "Remove", destroy_url_helper.call(n), method: :delete, form: { data: { turbo_confirm: "Remove this name?" } }, class: "btn btn--secondary btn--small"
+
+  .names-management__add
+    h4 Add name
+    = form_with url: form_url, method: :post, class: "name-add-form" do |f|
+      .form-row
+        .form-group
+          label Name
+          input type="text" name="#{param_key}[name]" required=true
+        .form-group
+          label Language
+          select name="#{param_key}[language]"
+            option value="pt" Portuguese
+            option value="en" selected=true English
+            option value="hu" Hungarian
+            option value="la" Latin
+      .form-actions
+        button.btn.btn--primary.btn--small type="submit" Add name

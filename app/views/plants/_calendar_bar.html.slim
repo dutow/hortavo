@@ -1,0 +1,15 @@
+- stages = { indoor_sow: "Indoor sow", outdoor_sow: "Outdoor sow", transplant: "Transplant", harvest: "Harvest" }
+- use_effective = local_assigns.fetch(:effective, false)
+.calendar-grid
+  .calendar-grid__header
+    .calendar-grid__label
+    - (1..12).each do |month|
+      .calendar-grid__month-header = Date::ABBR_MONTHNAMES[month]
+  - stages.each do |key, label|
+    - months = use_effective ? plant.send(:"effective_#{key}_months") : plant.send(:"#{key}_months")
+    - months ||= []
+    - if months.any?
+      .calendar-grid__row
+        .calendar-grid__label = label
+        - (1..12).each do |month|
+          div class="calendar-grid__cell #{"calendar-grid__cell--#{key}" if months.include?(month)}"

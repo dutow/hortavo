@@ -1,0 +1,38 @@
+.plant-detail
+  .plant-detail__header
+    .plant-detail__breadcrumb
+      = link_to "Plants", plants_path
+      |  /
+      = @family.display_name
+
+    .plant-detail__title-row
+      h1 = @family.display_name
+      = link_to "Edit", edit_plant_family_path(@family), class: "btn btn--secondary btn--small"
+
+    - if @family.names.size > 0
+      .plant-detail__names
+        - @family.names.each do |name|
+          span.lang-tag = name.language
+          =<> name.name
+          | &nbsp;
+
+  - if @family.description.present?
+    .detail-section
+      .detail-section__body
+        p = @family.description
+
+  - if @family.rotation_notes.present?
+    .detail-section
+      .detail-section__body
+        h3 Rotation Notes
+        p = @family.rotation_notes
+
+  - if @family.plants.any?
+    .detail-section
+      .detail-section__body
+        h3 Plants in this family
+        ul.variety-list
+          - @family.plants.each do |plant|
+            li.variety-list__item
+              = link_to plant_path(plant), class: "variety-list__link" do
+                span = plant.display_name

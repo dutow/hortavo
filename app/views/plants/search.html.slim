@@ -1,0 +1,44 @@
+turbo-frame id="plant_search_results"
+  - if @query.blank?
+    .empty-state
+      p Start typing to search existing plants and varieties.
+  - else
+    .search-results
+      - if @matching_plants.present?
+        h3.search-results__heading Matching plants
+        - @matching_plants.each do |plant|
+          .search-result
+            .search-result__info
+              strong = plant.display_name
+              span.search-result__family = plant.plant_family.display_name
+            .search-result__actions
+              - variety_name = @query.sub(/#{Regexp.escape(plant.display_name)}/i, "").strip.presence
+              = link_to "Add variety", new_plant_variety_path(plant, name: variety_name), class: "btn btn--secondary btn--small", data: { turbo_frame: "_top" }
+              = link_to "View", plant_path(plant), class: "btn btn--secondary btn--small", data: { turbo_frame: "_top" }
+
+      - if @matching_varieties.present?
+        h3.search-results__heading Matching varieties
+        - @matching_varieties.each do |variety|
+          .search-result
+            .search-result__info
+              strong = variety.display_name
+              span.search-result__meta = "variety of #{variety.plant.display_name}"
+            .search-result__actions
+              = link_to "View", plant_variety_path(variety.plant, variety), class: "btn btn--secondary btn--small", data: { turbo_frame: "_top" }
+
+      - if @matching_families.present?
+        h3.search-results__heading Matching families
+        - @matching_families.each do |family|
+          .search-result
+            .search-result__info
+              strong = family.display_name
+            .search-result__actions
+              = link_to "View", plant_family_path(family), class: "btn btn--secondary btn--small", data: { turbo_frame: "_top" }
+
+      - if @matching_plants.blank? && @matching_varieties.blank? && @matching_families.blank?
+        .empty-state
+          p = "No matches found for \"#{@query}\"."
+
+      .search-results__create
+        h3.search-results__heading Create new
+        = link_to "Create new plant", new_plant_path(name: @query), class: "btn btn--primary", data: { turbo_frame: "_top" }

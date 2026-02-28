@@ -1,0 +1,12 @@
+.plant-edit
+  h1 Edit #{@plant.display_name}
+  .plant-detail__breadcrumb
+    = link_to "Plants", plants_path
+    |  /
+    = link_to @plant.plant_family.display_name, plant_family_path(@plant.plant_family)
+    |  /
+    = link_to @plant.display_name, plant_path(@plant)
+
+  = render "form", plant: @plant, family: @plant.plant_family
+
+  = render "shared/names_list", names: @plant.names.order(:language, :name), form_url: plant_names_path(@plant), primary_url_helper: ->(n) { set_primary_plant_name_path(@plant, n) }, destroy_url_helper: ->(n) { plant_name_path(@plant, n) }, param_key: "plant_name"

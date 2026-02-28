@@ -1,0 +1,10 @@
+details.family-group open=true
+  summary.family-group__header
+    h2.family-group__name = family.display_name
+    span.family-group__count = pluralize(family.plants.size, "plant")
+  .family-group__plants
+    - family.plants.each do |plant|
+      = link_to plant_path(plant), class: "plant-row", data: { turbo_frame: "_top" } do
+        .plant-row__name = plant.display_name
+        .plant-row__meta
+          span = pluralize(plant.varieties.size, "variety")

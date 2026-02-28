@@ -1,0 +1,20 @@
+.variety-edit
+  h1 Edit #{@variety.display_name}
+  .plant-detail__breadcrumb
+    = link_to "Plants", plants_path
+    |  /
+    = link_to @plant.plant_family.display_name, plant_family_path(@plant.plant_family)
+    |  /
+    = link_to @plant.display_name, plant_path(@plant)
+    |  /
+    = link_to @variety.display_name, plant_variety_path(@plant, @variety)
+
+  = render "form", variety: @variety, plant: @plant
+
+  = render "shared/names_list", names: @variety.names.order(:language, :name), form_url: plant_variety_names_path(@plant, @variety), primary_url_helper: ->(n) { set_primary_plant_variety_name_path(@plant, @variety, n) }, destroy_url_helper: ->(n) { plant_variety_name_path(@plant, @variety, n) }, param_key: "variety_name"
+
+  .inline-parent-edit
+    p
+      | Want to edit the parent plant or family?
+    = link_to "Edit #{@plant.display_name}", edit_plant_path(@plant), class: "btn btn--secondary"
+    = link_to "Edit #{@plant.plant_family.display_name}", edit_plant_family_path(@plant.plant_family), class: "btn btn--secondary"

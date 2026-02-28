@@ -275,3 +275,590 @@ a:hover { color: var(--color-primary-light); text-decoration: underline; }
   .leaf--2 { width: 55px; height: 55px; }
   .leaf--3 { width: 65px; height: 65px; }
 }
+
+/* ---------- Navigation ---------- */
+
+.header__nav {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.header__link {
+  color: var(--color-sage-light);
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.header__link:hover {
+  color: var(--color-bg);
+  background: var(--color-primary-light);
+  text-decoration: none;
+}
+
+.header__link--active {
+  color: var(--color-bg);
+  background: var(--color-primary-dark);
+}
+
+/* ---------- Plants Browse ---------- */
+
+.plants-browse__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.plants-browse__search {
+  margin-bottom: var(--spacing-lg);
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-family: var(--font-body);
+  background: var(--color-bg-card);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-sage);
+  box-shadow: 0 0 0 2px var(--color-sage-light);
+}
+
+.family-group {
+  margin-bottom: var(--spacing-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.family-group__header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+}
+
+.family-group__header::-webkit-details-marker { display: none; }
+
+.family-group__header::before {
+  content: "\25B6";
+  font-size: 0.7rem;
+  margin-right: var(--spacing-sm);
+  transition: transform 0.2s ease;
+  color: var(--color-text-light);
+}
+
+details[open] > .family-group__header::before {
+  transform: rotate(90deg);
+}
+
+.family-group__name {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.family-group__count {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.family-group__plants {
+  padding: 0 var(--spacing-lg) var(--spacing-md);
+}
+
+.plant-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background 0.15s ease;
+}
+
+.plant-row:hover {
+  background: var(--color-bg);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.plant-row__name {
+  font-weight: 500;
+}
+
+.plant-row__meta {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--color-text-light);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-light);
+  color: var(--color-bg);
+  text-decoration: none;
+}
+
+.btn--secondary {
+  background: var(--color-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btn--secondary:hover {
+  background: var(--color-sage-light);
+  text-decoration: none;
+}
+
+.btn--small {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.85rem;
+}
+
+/* ---------- Plant Detail ---------- */
+
+.plant-detail__header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.plant-detail__breadcrumb {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-sm);
+}
+
+.plant-detail__breadcrumb a {
+  color: var(--color-text-light);
+}
+
+.plant-detail__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.plant-detail__names {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  margin-top: var(--spacing-xs);
+}
+
+.plant-detail__names .lang-tag {
+  background: var(--color-sage-light);
+  color: var(--color-primary-dark);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-right: 2px;
+}
+
+.detail-section {
+  margin-bottom: var(--spacing-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.detail-section summary {
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-primary);
+  list-style: none;
+}
+
+.detail-section summary::-webkit-details-marker { display: none; }
+
+.detail-section summary::before {
+  content: "\25B6";
+  font-size: 0.65rem;
+  margin-right: var(--spacing-sm);
+  display: inline-block;
+  transition: transform 0.2s;
+  color: var(--color-text-light);
+}
+
+details.detail-section[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.detail-section__body {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm) var(--spacing-lg);
+}
+
+.detail-grid dt {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+.detail-grid dd {
+  font-weight: 500;
+}
+
+.value--override {
+  background: var(--color-sage-light);
+  border-left: 3px solid var(--color-sage);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* Calendar Grid */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: auto repeat(12, 1fr);
+  gap: 2px;
+}
+
+.calendar-grid__header,
+.calendar-grid__row {
+  display: contents;
+}
+
+.calendar-grid__label {
+  font-size: 0.8rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--color-text-light);
+}
+
+.calendar-grid__month-header {
+  text-align: center;
+  font-size: 0.75rem;
+  padding: var(--spacing-xs) 0;
+  color: var(--color-text-light);
+}
+
+.calendar-grid__cell {
+  padding: var(--spacing-xs) 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  min-height: 24px;
+}
+
+.calendar-grid__cell--indoor-sow {
+  background: #E8D5E8;
+  border-color: #C09AC0;
+}
+
+.calendar-grid__cell--outdoor-sow {
+  background: var(--color-sage-light);
+  border-color: var(--color-sage);
+}
+
+.calendar-grid__cell--transplant {
+  background: #D4E6F1;
+  border-color: #85C1E9;
+}
+
+.calendar-grid__cell--harvest {
+  background: #FDEBD0;
+  border-color: var(--color-secondary);
+}
+
+@media (max-width: 767px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .calendar-grid__label { font-size: 0.65rem; }
+  .calendar-grid__month-header { font-size: 0.6rem; }
+}
+
+/* Variety list on plant detail */
+
+.variety-list {
+  list-style: none;
+}
+
+.variety-list__item {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.variety-list__item:last-child { border-bottom: none; }
+
+.variety-list__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.variety-list__link:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* ---------- Smart Create ---------- */
+
+.smart-create {
+  max-width: 640px;
+}
+
+.smart-create__search {
+  margin-bottom: var(--spacing-lg);
+}
+
+.smart-create__label {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary);
+}
+
+.search-results {
+  margin-top: var(--spacing-md);
+}
+
+.search-results__heading {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.search-result__family,
+.search-result__meta {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-left: var(--spacing-sm);
+}
+
+.search-result__actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.search-results__create {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Forms ---------- */
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="search"],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  background: var(--color-bg-card);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-sage);
+  box-shadow: 0 0 0 2px var(--color-sage-light);
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-group .hint {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-top: 2px;
+}
+
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  background: var(--color-bg-card);
+}
+
+fieldset legend {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: 0 var(--spacing-sm);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-check input[type="checkbox"] {
+  width: auto;
+}
+
+.form-check label {
+  margin-bottom: 0;
+  font-weight: normal;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.month-grid label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: normal;
+}
+
+.form-actions {
+  margin-top: var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.field_with_errors {
+  display: contents;
+}
+
+.error-messages {
+  background: #FDECEA;
+  color: #8B1A10;
+  border: 1px solid var(--color-accent-light);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.error-messages ul {
+  list-style: disc;
+  padding-left: var(--spacing-lg);
+}
+
+@media (max-width: 767px) {
+  .form-row { grid-template-columns: 1fr; }
+  .month-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Names Management ---------- */
+
+.names-management {
+  margin-top: var(--spacing-xl);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+}
+
+.names-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.names-list__item:last-child { border-bottom: none; }
+
+.names-list__name {
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.names-list__badge {
+  background: var(--color-sage-light);
+  color: var(--color-primary-dark);
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.names-management__add {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.name-add-form .form-row {
+  align-items: end;
+}

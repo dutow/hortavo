@@ -1,0 +1,243 @@
+.plant-detail
+  .plant-detail__header
+    .plant-detail__breadcrumb
+      = link_to "Plants", plants_path
+      |  /
+      = link_to @family.display_name, plant_family_path(@family)
+      |  /
+      = link_to @plant.display_name, plant_path(@plant)
+      |  /
+      = @variety.display_name
+
+    .plant-detail__title-row
+      h1 = @variety.display_name
+      = link_to "Edit", edit_plant_variety_path(@plant, @variety), class: "btn btn--secondary btn--small"
+
+    - if @variety.names.size > 0
+      .plant-detail__names
+        - @variety.names.each do |name|
+          span.lang-tag = name.language
+          =<> name.name
+          | &nbsp;
+
+  - description = @variety.description.presence || @plant.description
+  - if description.present?
+    .detail-section
+      .detail-section__body
+        p = description
+
+  - if @family.description.present? || @family.rotation_notes.present?
+    details.detail-section open=true
+      summary
+        | Family:
+        =<  @family.display_name
+      .detail-section__body
+        - if @family.description.present?
+          p = @family.description
+        - if @family.rotation_notes.present?
+          dl.detail-grid
+            dt Rotation notes
+            dd = @family.rotation_notes
+
+  details.detail-section open=true
+    summary Growing Requirements
+    .detail-section__body
+      dl.detail-grid
+        - if @variety.effective_sun_requirement.present?
+          dt Sun
+          dd class=("value--override" if @variety.overrides?(:sun_requirement))
+            = @variety.effective_sun_requirement.humanize.sub(/\b\w/) { |m| m.upcase }.gsub("_", " ")
+            - if @variety.overrides?(:sun_requirement)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_water_requirement.present?
+          dt Water
+          dd class=("value--override" if @variety.overrides?(:water_requirement))
+            = @variety.effective_water_requirement.humanize.sub(/\b\w/) { |m| m.upcase }
+            - if @variety.overrides?(:water_requirement)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_soil_ph_min.present? || @variety.effective_soil_ph_max.present?
+          dt Soil pH
+          dd class=("value--override" if @variety.overrides?(:soil_ph_min) || @variety.overrides?(:soil_ph_max))
+            - if @variety.effective_soil_ph_min.present? && @variety.effective_soil_ph_max.present?
+              = "#{@variety.effective_soil_ph_min} - #{@variety.effective_soil_ph_max}"
+            - elsif @variety.effective_soil_ph_min.present?
+              = ">= #{@variety.effective_soil_ph_min}"
+            - else
+              = "<= #{@variety.effective_soil_ph_max}"
+            - if @variety.overrides?(:soil_ph_min) || @variety.overrides?(:soil_ph_max)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Frost tolerant
+        dd class=("value--override" if @variety.overrides?(:frost_tolerant))
+          = @variety.effective_frost_tolerant ? "Yes" : "No"
+          - if @variety.overrides?(:frost_tolerant)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_min_temperature.present? || @variety.effective_max_temperature.present?
+          dt Temperature range
+          dd class=("value--override" if @variety.overrides?(:min_temperature) || @variety.overrides?(:max_temperature))
+            - if @variety.effective_min_temperature.present? && @variety.effective_max_temperature.present?
+              = "#{@variety.effective_min_temperature}\u00B0C - #{@variety.effective_max_temperature}\u00B0C"
+            - elsif @variety.effective_min_temperature.present?
+              = ">= #{@variety.effective_min_temperature}\u00B0C"
+            - else
+              = "<= #{@variety.effective_max_temperature}\u00B0C"
+            - if @variety.overrides?(:min_temperature) || @variety.overrides?(:max_temperature)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_spacing_cm.present?
+          dt Spacing
+          dd class=("value--override" if @variety.overrides?(:spacing_cm))
+            = "#{@variety.effective_spacing_cm} cm"
+            - if @variety.overrides?(:spacing_cm)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_row_spacing_cm.present?
+          dt Row spacing
+          dd class=("value--override" if @variety.overrides?(:row_spacing_cm))
+            = "#{@variety.effective_row_spacing_cm} cm"
+            - if @variety.overrides?(:row_spacing_cm)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+
+  details.detail-section
+    summary Sowing & Pre-treatment
+    .detail-section__body
+      dl.detail-grid
+        - if @variety.effective_sowing_depth_cm.present?
+          dt Sowing depth
+          dd class=("value--override" if @variety.overrides?(:sowing_depth_cm))
+            = "#{@variety.effective_sowing_depth_cm} cm"
+            - if @variety.overrides?(:sowing_depth_cm)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Needs light to germinate
+        dd class=("value--override" if @variety.overrides?(:needs_light_to_germinate))
+          = @variety.effective_needs_light_to_germinate ? "Yes" : "No"
+          - if @variety.overrides?(:needs_light_to_germinate)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Needs soaking
+        dd class=("value--override" if @variety.overrides?(:needs_soaking))
+          - if @variety.effective_needs_soaking
+            | Yes
+            - if @variety.effective_soaking_hours.present?
+              |  (#{@variety.effective_soaking_hours} hours)
+          - else
+            | No
+          - if @variety.overrides?(:needs_soaking)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Needs scarification
+        dd class=("value--override" if @variety.overrides?(:needs_scarification))
+          - if @variety.effective_needs_scarification
+            | Yes
+            - if @variety.effective_scarification_notes.present?
+              |  &mdash;
+              = @variety.effective_scarification_notes
+          - else
+            | No
+          - if @variety.overrides?(:needs_scarification)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Needs stratification
+        dd class=("value--override" if @variety.overrides?(:needs_stratification))
+          - if @variety.effective_needs_stratification
+            | Yes
+            - if @variety.effective_stratification_days.present?
+              |  (#{@variety.effective_stratification_days} days)
+          - else
+            | No
+          - if @variety.overrides?(:needs_stratification)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Direct sow
+        dd class=("value--override" if @variety.overrides?(:direct_sow))
+          = @variety.effective_direct_sow ? "Yes" : "No"
+          - if @variety.overrides?(:direct_sow)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        dt Indoor start
+        dd class=("value--override" if @variety.overrides?(:indoor_start))
+          = @variety.effective_indoor_start ? "Yes" : "No"
+          - if @variety.overrides?(:indoor_start)
+            span.plant-row__meta = " (variety-specific)"
+          - else
+            span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_germination_temp_min.present? || @variety.effective_germination_temp_max.present?
+          dt Germination temperature
+          dd class=("value--override" if @variety.overrides?(:germination_temp_min) || @variety.overrides?(:germination_temp_max))
+            - if @variety.effective_germination_temp_min.present? && @variety.effective_germination_temp_max.present?
+              = "#{@variety.effective_germination_temp_min}\u00B0C - #{@variety.effective_germination_temp_max}\u00B0C"
+            - elsif @variety.effective_germination_temp_min.present?
+              = ">= #{@variety.effective_germination_temp_min}\u00B0C"
+            - else
+              = "<= #{@variety.effective_germination_temp_max}\u00B0C"
+            - if @variety.overrides?(:germination_temp_min) || @variety.overrides?(:germination_temp_max)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+
+  - effective_indoor = @variety.effective_indoor_sow_months || []
+  - effective_outdoor = @variety.effective_outdoor_sow_months || []
+  - effective_transplant = @variety.effective_transplant_months || []
+  - effective_harvest = @variety.effective_harvest_months || []
+  - if effective_indoor.any? || effective_outdoor.any? || effective_transplant.any? || effective_harvest.any?
+    details.detail-section open=true
+      summary Calendar
+      .detail-section__body
+        = render "plants/calendar_bar", plant: @variety, effective: true
+        - any_calendar_override = %i[indoor_sow_months outdoor_sow_months transplant_months harvest_months].any? { |f| @variety.overrides?(f) }
+        - if any_calendar_override
+          p.plant-row__meta Variety-specific calendar
+        - else
+          p.plant-row__meta Calendar inherited from #{@plant.display_name}
+
+  details.detail-section
+    summary Timing
+    .detail-section__body
+      dl.detail-grid
+        - if @variety.effective_days_to_germination_min.present? || @variety.effective_days_to_germination_max.present?
+          dt Days to germination
+          dd class=("value--override" if @variety.overrides?(:days_to_germination_min) || @variety.overrides?(:days_to_germination_max))
+            - if @variety.effective_days_to_germination_min.present? && @variety.effective_days_to_germination_max.present?
+              = "#{@variety.effective_days_to_germination_min} - #{@variety.effective_days_to_germination_max}"
+            - elsif @variety.effective_days_to_germination_min.present?
+              = @variety.effective_days_to_germination_min
+            - else
+              = @variety.effective_days_to_germination_max
+            - if @variety.overrides?(:days_to_germination_min) || @variety.overrides?(:days_to_germination_max)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_days_to_transplant.present?
+          dt Days to transplant
+          dd class=("value--override" if @variety.overrides?(:days_to_transplant))
+            = @variety.effective_days_to_transplant
+            - if @variety.overrides?(:days_to_transplant)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"
+        - if @variety.effective_days_to_maturity.present?
+          dt Days to maturity
+          dd class=("value--override" if @variety.overrides?(:days_to_maturity))
+            = @variety.effective_days_to_maturity
+            - if @variety.overrides?(:days_to_maturity)
+              span.plant-row__meta = " (variety-specific)"
+            - else
+              span.plant-row__meta = " (from #{@plant.display_name})"

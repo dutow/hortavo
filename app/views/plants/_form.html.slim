@@ -1,0 +1,175 @@
+= form_with model: plant, class: "plant-form", data: { turbo_frame: "_top" } do |f|
+
+  - if plant.errors.any?
+    .error-messages
+      h3 = "#{plant.errors.count} error(s) prevented this plant from being saved:"
+      ul
+        - plant.errors.full_messages.each do |msg|
+          li = msg
+
+  / Name (only on new)
+  - if plant.new_record?
+    fieldset
+      legend Name
+      .form-row
+        .form-group
+          = f.label :name, "Plant name"
+          = f.text_field :name, value: params.dig(:plant, :name) || params[:name]
+        .form-group
+          = f.label :name_language, "Language"
+          = f.select :name_language, [["English", "en"], ["Portuguese", "pt"], ["Hungarian", "hu"], ["Latin", "la"]], { selected: params.dig(:plant, :name_language) || "en" }
+
+  / Family (only on new)
+  - if plant.new_record?
+    fieldset
+      legend Family
+      .form-group
+        = f.label :plant_family_id, "Existing family"
+        = f.collection_select :plant_family_id, @families_for_select, :id, -> (fam) { fam.display_name }, { include_blank: "-- Select family --" }
+      .form-group
+        .hint Or create a new family:
+      .form-row
+        .form-group
+          = f.label :family_name, "New family name"
+          = f.text_field :family_name
+        .form-group
+          = f.label :family_name_language, "Language"
+          = f.select :family_name_language, [["Latin", "la"], ["English", "en"], ["Portuguese", "pt"], ["Hungarian", "hu"]], { selected: "la" }
+
+  / Growing Requirements
+  fieldset
+    legend Growing Requirements
+    .form-row
+      .form-group
+        = f.label :sun_requirement, "Sun requirement"
+        = f.select :sun_requirement, [["Full sun", "full_sun"], ["Partial shade", "partial_shade"], ["Full shade", "full_shade"]], { include_blank: "-- Select --" }
+      .form-group
+        = f.label :water_requirement, "Water requirement"
+        = f.select :water_requirement, [["Low", "low"], ["Medium", "medium"], ["High", "high"]], { include_blank: "-- Select --" }
+    .form-row
+      .form-group
+        = f.label :soil_ph_min, "Soil pH min"
+        = f.number_field :soil_ph_min, step: 0.1
+      .form-group
+        = f.label :soil_ph_max, "Soil pH max"
+        = f.number_field :soil_ph_max, step: 0.1
+    .form-check
+      = f.check_box :frost_tolerant
+      = f.label :frost_tolerant, "Frost tolerant"
+    .form-row
+      .form-group
+        = f.label :min_temperature, "Min temperature (C)"
+        = f.number_field :min_temperature
+      .form-group
+        = f.label :max_temperature, "Max temperature (C)"
+        = f.number_field :max_temperature
+    .form-row
+      .form-group
+        = f.label :spacing_cm, "Spacing (cm)"
+        = f.number_field :spacing_cm
+      .form-group
+        = f.label :row_spacing_cm, "Row spacing (cm)"
+        = f.number_field :row_spacing_cm
+
+  / Description
+  fieldset
+    legend Description
+    .form-group
+      = f.label :description
+      = f.text_area :description
+
+  / Sowing
+  fieldset
+    legend Sowing & Pre-treatment
+    .form-group
+      = f.label :sowing_depth_cm, "Sowing depth (cm)"
+      = f.number_field :sowing_depth_cm, step: 0.1
+    .form-check
+      = f.check_box :needs_light_to_germinate
+      = f.label :needs_light_to_germinate, "Needs light to germinate"
+    .form-check
+      = f.check_box :needs_soaking
+      = f.label :needs_soaking, "Needs soaking"
+    .form-group
+      = f.label :soaking_hours, "Soaking hours"
+      = f.number_field :soaking_hours
+    .form-check
+      = f.check_box :needs_scarification
+      = f.label :needs_scarification, "Needs scarification"
+    .form-group
+      = f.label :scarification_notes, "Scarification notes"
+      = f.text_area :scarification_notes
+    .form-check
+      = f.check_box :needs_stratification
+      = f.label :needs_stratification, "Needs stratification"
+    .form-group
+      = f.label :stratification_days, "Stratification days"
+      = f.number_field :stratification_days
+    .form-check
+      = f.check_box :direct_sow
+      = f.label :direct_sow, "Direct sow"
+    .form-check
+      = f.check_box :indoor_start
+      = f.label :indoor_start, "Indoor start"
+    .form-row
+      .form-group
+        = f.label :germination_temp_min, "Germination temp min (C)"
+        = f.number_field :germination_temp_min
+      .form-group
+        = f.label :germination_temp_max, "Germination temp max (C)"
+        = f.number_field :germination_temp_max
+
+  / Calendar
+  - month_names = %w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec]
+  fieldset
+    legend Calendar
+    .form-group
+      label Indoor sow months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "plant[indoor_sow_months][]", m, plant.indoor_sow_months&.include?(m)
+            = month_names[m - 1]
+    .form-group
+      label Outdoor sow months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "plant[outdoor_sow_months][]", m, plant.outdoor_sow_months&.include?(m)
+            = month_names[m - 1]
+    .form-group
+      label Transplant months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "plant[transplant_months][]", m, plant.transplant_months&.include?(m)
+            = month_names[m - 1]
+    .form-group
+      label Harvest months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "plant[harvest_months][]", m, plant.harvest_months&.include?(m)
+            = month_names[m - 1]
+
+  / Timing
+  fieldset
+    legend Timing
+    .form-row
+      .form-group
+        = f.label :days_to_germination_min, "Days to germination (min)"
+        = f.number_field :days_to_germination_min
+      .form-group
+        = f.label :days_to_germination_max, "Days to germination (max)"
+        = f.number_field :days_to_germination_max
+    .form-row
+      .form-group
+        = f.label :days_to_transplant, "Days to transplant"
+        = f.number_field :days_to_transplant
+      .form-group
+        = f.label :days_to_maturity, "Days to maturity"
+        = f.number_field :days_to_maturity
+
+  .form-actions
+    = f.submit plant.new_record? ? "Create Plant" : "Update Plant", class: "btn btn--primary"
+    = link_to "Cancel", plants_path, class: "btn btn--secondary"

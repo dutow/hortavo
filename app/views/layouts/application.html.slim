@@ -13,6 +13,8 @@ html lang="en"
     header.header
       .header__inner
         = link_to "Hortavo", root_path, class: "header__brand"
+        nav.header__nav
+          = link_to "Plants", plants_path, class: "header__link"
 
     main.main
       - flash.each do |type, message|

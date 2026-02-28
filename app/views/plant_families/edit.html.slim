@@ -1,0 +1,5 @@
+.family-edit
+  h1 Edit #{@family.display_name}
+  = render "form", family: @family
+
+  = render "shared/names_list", names: @family.names.order(:language, :name), form_url: plant_family_names_path(@family), primary_url_helper: ->(n) { set_primary_plant_family_name_path(@family, n) }, destroy_url_helper: ->(n) { plant_family_name_path(@family, n) }, param_key: "plant_family_name"

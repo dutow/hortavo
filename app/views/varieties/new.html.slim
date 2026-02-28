@@ -1,0 +1,10 @@
+.variety-create
+  h1 Add variety of #{@plant.display_name}
+  .plant-detail__breadcrumb
+    = link_to "Plants", plants_path
+    |  /
+    = link_to @plant.plant_family.display_name, plant_family_path(@plant.plant_family)
+    |  /
+    = link_to @plant.display_name, plant_path(@plant)
+
+  = render "form", variety: @variety, plant: @plant

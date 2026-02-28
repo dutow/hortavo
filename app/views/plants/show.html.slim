@@ -1,0 +1,162 @@
+.plant-detail
+  .plant-detail__header
+    .plant-detail__breadcrumb
+      = link_to "Plants", plants_path
+      |  /
+      = link_to @family.display_name, plant_family_path(@family)
+      |  /
+      = @plant.display_name
+
+    .plant-detail__title-row
+      h1 = @plant.display_name
+      = link_to "Edit", edit_plant_path(@plant), class: "btn btn--secondary btn--small"
+
+    - if @plant.names.size > 0
+      .plant-detail__names
+        - @plant.names.each do |name|
+          span.lang-tag = name.language
+          =<> name.name
+          | &nbsp;
+
+  - if @plant.description.present?
+    .detail-section
+      .detail-section__body
+        p = @plant.description
+
+  - if @family.description.present? || @family.rotation_notes.present?
+    details.detail-section open=true
+      summary
+        | Family:
+        =<  @family.display_name
+      .detail-section__body
+        - if @family.description.present?
+          p = @family.description
+        - if @family.rotation_notes.present?
+          dl.detail-grid
+            dt Rotation notes
+            dd = @family.rotation_notes
+
+  details.detail-section open=true
+    summary Growing Requirements
+    .detail-section__body
+      dl.detail-grid
+        - if @plant.sun_requirement.present?
+          dt Sun
+          dd = @plant.sun_requirement.humanize.sub(/\b\w/) { |m| m.upcase }.gsub("_", " ")
+        - if @plant.water_requirement.present?
+          dt Water
+          dd = @plant.water_requirement.humanize.sub(/\b\w/) { |m| m.upcase }
+        - if @plant.soil_ph_min.present? || @plant.soil_ph_max.present?
+          dt Soil pH
+          dd
+            - if @plant.soil_ph_min.present? && @plant.soil_ph_max.present?
+              = "#{@plant.soil_ph_min} - #{@plant.soil_ph_max}"
+            - elsif @plant.soil_ph_min.present?
+              = ">= #{@plant.soil_ph_min}"
+            - else
+              = "<= #{@plant.soil_ph_max}"
+        dt Frost tolerant
+        dd = @plant.frost_tolerant ? "Yes" : "No"
+        - if @plant.min_temperature.present? || @plant.max_temperature.present?
+          dt Temperature range
+          dd
+            - if @plant.min_temperature.present? && @plant.max_temperature.present?
+              = "#{@plant.min_temperature}\u00B0C - #{@plant.max_temperature}\u00B0C"
+            - elsif @plant.min_temperature.present?
+              = ">= #{@plant.min_temperature}\u00B0C"
+            - else
+              = "<= #{@plant.max_temperature}\u00B0C"
+        - if @plant.spacing_cm.present?
+          dt Spacing
+          dd = "#{@plant.spacing_cm} cm"
+        - if @plant.row_spacing_cm.present?
+          dt Row spacing
+          dd = "#{@plant.row_spacing_cm} cm"
+
+  details.detail-section
+    summary Sowing & Pre-treatment
+    .detail-section__body
+      dl.detail-grid
+        - if @plant.sowing_depth_cm.present?
+          dt Sowing depth
+          dd = "#{@plant.sowing_depth_cm} cm"
+        dt Needs light to germinate
+        dd = @plant.needs_light_to_germinate ? "Yes" : "No"
+        dt Needs soaking
+        dd
+          - if @plant.needs_soaking
+            | Yes
+            - if @plant.soaking_hours.present?
+              |  (#{@plant.soaking_hours} hours)
+          - else
+            | No
+        dt Needs scarification
+        dd
+          - if @plant.needs_scarification
+            | Yes
+            - if @plant.scarification_notes.present?
+              |  &mdash;
+              = @plant.scarification_notes
+          - else
+            | No
+        dt Needs stratification
+        dd
+          - if @plant.needs_stratification
+            | Yes
+            - if @plant.stratification_days.present?
+              |  (#{@plant.stratification_days} days)
+          - else
+            | No
+        dt Direct sow
+        dd = @plant.direct_sow ? "Yes" : "No"
+        dt Indoor start
+        dd = @plant.indoor_start ? "Yes" : "No"
+        - if @plant.germination_temp_min.present? || @plant.germination_temp_max.present?
+          dt Germination temperature
+          dd
+            - if @plant.germination_temp_min.present? && @plant.germination_temp_max.present?
+              = "#{@plant.germination_temp_min}\u00B0C - #{@plant.germination_temp_max}\u00B0C"
+            - elsif @plant.germination_temp_min.present?
+              = ">= #{@plant.germination_temp_min}\u00B0C"
+            - else
+              = "<= #{@plant.germination_temp_max}\u00B0C"
+
+  - if @plant.indoor_sow_months.any? || @plant.outdoor_sow_months.any? || @plant.transplant_months.any? || @plant.harvest_months.any?
+    details.detail-section open=true
+      summary Calendar
+      .detail-section__body
+        = render "calendar_bar", plant: @plant
+
+  details.detail-section
+    summary Timing
+    .detail-section__body
+      dl.detail-grid
+        - if @plant.days_to_germination_min.present? || @plant.days_to_germination_max.present?
+          dt Days to germination
+          dd
+            - if @plant.days_to_germination_min.present? && @plant.days_to_germination_max.present?
+              = "#{@plant.days_to_germination_min} - #{@plant.days_to_germination_max}"
+            - elsif @plant.days_to_germination_min.present?
+              = @plant.days_to_germination_min
+            - else
+              = @plant.days_to_germination_max
+        - if @plant.days_to_transplant.present?
+          dt Days to transplant
+          dd = @plant.days_to_transplant
+        - if @plant.days_to_maturity.present?
+          dt Days to maturity
+          dd = @plant.days_to_maturity
+
+  - if @plant.varieties.any?
+    .detail-section
+      .detail-section__body
+        h3 Varieties
+        ul.variety-list
+          - @plant.varieties.each do |variety|
+            li.variety-list__item
+              = link_to plant_variety_path(@plant, variety), class: "variety-list__link" do
+                span = variety.display_name
+                span.plant-row__meta
+                  - overrides = Variety::OVERRIDABLE_FIELDS.select { |f| variety.overrides?(f) }
+                  - if overrides.any?
+                    = overrides.map { |f| f.to_s.humanize }.join(", ")

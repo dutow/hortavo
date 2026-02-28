@@ -1,0 +1,164 @@
+= form_with model: [plant, variety], class: "variety-form" do |f|
+
+  - if variety.errors.any?
+    .error-messages
+      h3 = "#{variety.errors.count} error(s) prevented this variety from being saved:"
+      ul
+        - variety.errors.full_messages.each do |msg|
+          li = msg
+
+  / Name (only on new)
+  - if variety.new_record?
+    fieldset
+      legend Name
+      .form-row
+        .form-group
+          = f.label :name, "Variety name"
+          = f.text_field :name, value: params.dig(:variety, :name) || params[:name]
+        .form-group
+          = f.label :name_language, "Language"
+          = f.select :name_language, [["English", "en"], ["Portuguese", "pt"], ["Hungarian", "hu"], ["Latin", "la"]], { selected: "en" }
+
+  / Description
+  fieldset
+    legend Description
+    .form-group
+      = f.label :description
+      = f.text_area :description
+
+  - boolean_options = [["— Inherit —", ""], ["Yes", "true"], ["No", "false"]]
+
+  / Growing Requirements
+  fieldset
+    legend Growing Requirements
+    .hint Leave blank to inherit from #{plant.display_name}
+    .form-row
+      .form-group
+        = f.label :sun_requirement, "Sun requirement"
+        = f.select :sun_requirement, [["Full sun", "full_sun"], ["Partial shade", "partial_shade"], ["Full shade", "full_shade"]], { include_blank: "— Inherit —", selected: variety.sun_requirement }
+      .form-group
+        = f.label :water_requirement, "Water requirement"
+        = f.select :water_requirement, [["Low", "low"], ["Medium", "medium"], ["High", "high"]], { include_blank: "— Inherit —", selected: variety.water_requirement }
+    .form-row
+      .form-group
+        = f.label :soil_ph_min, "Soil pH min"
+        = f.number_field :soil_ph_min, step: 0.1, placeholder: plant.soil_ph_min
+      .form-group
+        = f.label :soil_ph_max, "Soil pH max"
+        = f.number_field :soil_ph_max, step: 0.1, placeholder: plant.soil_ph_max
+    .form-group
+      = f.label :frost_tolerant, "Frost tolerant"
+      = f.select :frost_tolerant, boolean_options, { selected: variety.frost_tolerant.nil? ? "" : variety.frost_tolerant.to_s }
+    .form-row
+      .form-group
+        = f.label :min_temperature, "Min temperature (°C)"
+        = f.number_field :min_temperature, placeholder: plant.min_temperature
+      .form-group
+        = f.label :max_temperature, "Max temperature (°C)"
+        = f.number_field :max_temperature, placeholder: plant.max_temperature
+    .form-row
+      .form-group
+        = f.label :spacing_cm, "Spacing (cm)"
+        = f.number_field :spacing_cm, placeholder: plant.spacing_cm
+      .form-group
+        = f.label :row_spacing_cm, "Row spacing (cm)"
+        = f.number_field :row_spacing_cm, placeholder: plant.row_spacing_cm
+
+  / Sowing & Pre-treatment
+  fieldset
+    legend Sowing & Pre-treatment
+    .hint Leave blank to inherit from #{plant.display_name}
+    .form-group
+      = f.label :sowing_depth_cm, "Sowing depth (cm)"
+      = f.number_field :sowing_depth_cm, step: 0.1, placeholder: plant.sowing_depth_cm
+    .form-group
+      = f.label :needs_light_to_germinate, "Needs light to germinate"
+      = f.select :needs_light_to_germinate, boolean_options, { selected: variety.needs_light_to_germinate.nil? ? "" : variety.needs_light_to_germinate.to_s }
+    .form-group
+      = f.label :needs_soaking, "Needs soaking"
+      = f.select :needs_soaking, boolean_options, { selected: variety.needs_soaking.nil? ? "" : variety.needs_soaking.to_s }
+    .form-group
+      = f.label :soaking_hours, "Soaking hours"
+      = f.number_field :soaking_hours, placeholder: plant.soaking_hours
+    .form-group
+      = f.label :needs_scarification, "Needs scarification"
+      = f.select :needs_scarification, boolean_options, { selected: variety.needs_scarification.nil? ? "" : variety.needs_scarification.to_s }
+    .form-group
+      = f.label :scarification_notes, "Scarification notes"
+      = f.text_area :scarification_notes, placeholder: plant.scarification_notes
+    .form-group
+      = f.label :needs_stratification, "Needs stratification"
+      = f.select :needs_stratification, boolean_options, { selected: variety.needs_stratification.nil? ? "" : variety.needs_stratification.to_s }
+    .form-group
+      = f.label :stratification_days, "Stratification days"
+      = f.number_field :stratification_days, placeholder: plant.stratification_days
+    .form-group
+      = f.label :direct_sow, "Direct sow"
+      = f.select :direct_sow, boolean_options, { selected: variety.direct_sow.nil? ? "" : variety.direct_sow.to_s }
+    .form-group
+      = f.label :indoor_start, "Indoor start"
+      = f.select :indoor_start, boolean_options, { selected: variety.indoor_start.nil? ? "" : variety.indoor_start.to_s }
+    .form-row
+      .form-group
+        = f.label :germination_temp_min, "Germination temp min (°C)"
+        = f.number_field :germination_temp_min, placeholder: plant.germination_temp_min
+      .form-group
+        = f.label :germination_temp_max, "Germination temp max (°C)"
+        = f.number_field :germination_temp_max, placeholder: plant.germination_temp_max
+
+  / Calendar
+  - month_names = %w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec]
+  fieldset
+    legend Calendar
+    .hint Leave blank to inherit from #{plant.display_name}. Check any box to override.
+    .form-group
+      label Indoor sow months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "variety[indoor_sow_months][]", m, variety.indoor_sow_months&.include?(m)
+            = month_names[m - 1]
+    .form-group
+      label Outdoor sow months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "variety[outdoor_sow_months][]", m, variety.outdoor_sow_months&.include?(m)
+            = month_names[m - 1]
+    .form-group
+      label Transplant months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "variety[transplant_months][]", m, variety.transplant_months&.include?(m)
+            = month_names[m - 1]
+    .form-group
+      label Harvest months
+      .month-grid
+        - (1..12).each do |m|
+          label
+            = check_box_tag "variety[harvest_months][]", m, variety.harvest_months&.include?(m)
+            = month_names[m - 1]
+
+  / Timing
+  fieldset
+    legend Timing
+    .hint Leave blank to inherit from #{plant.display_name}
+    .form-row
+      .form-group
+        = f.label :days_to_germination_min, "Days to germination (min)"
+        = f.number_field :days_to_germination_min, placeholder: plant.days_to_germination_min
+      .form-group
+        = f.label :days_to_germination_max, "Days to germination (max)"
+        = f.number_field :days_to_germination_max, placeholder: plant.days_to_germination_max
+    .form-row
+      .form-group
+        = f.label :days_to_transplant, "Days to transplant"
+        = f.number_field :days_to_transplant, placeholder: plant.days_to_transplant
+      .form-group
+        = f.label :days_to_maturity, "Days to maturity"
+        = f.number_field :days_to_maturity, placeholder: plant.days_to_maturity
+
+  .form-actions
+    = f.submit variety.new_record? ? "Create Variety" : "Update Variety", class: "btn btn--primary"
+    = link_to "Cancel", plant_path(plant), class: "btn btn--secondary"

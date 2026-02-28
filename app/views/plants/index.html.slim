@@ -1,0 +1,17 @@
+.plants-browse
+  .plants-browse__header
+    h1 Plants
+    = link_to "Add new", new_plant_path, class: "btn btn--primary"
+
+  .plants-browse__search
+    = form_with url: plants_path, method: :get, data: { turbo_frame: "plants_list" } do |f|
+      = f.search_field :q, value: params[:q], placeholder: "Search plants...", class: "search-input", autocomplete: "off"
+
+  turbo-frame id="plants_list"
+    - if @families.any?
+      - @families.each do |family|
+        = render "family_group", family: family
+    - else
+      .empty-state
+        p No plants found.
+        = link_to "Add one?", new_plant_path
