@@ -1,0 +1,22 @@
+doctype html
+html lang="en"
+  head
+    meta charset="utf-8"
+    meta name="viewport" content="width=device-width, initial-scale=1"
+    title Hortavo
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application"
+    = javascript_importmap_tags
+
+  body
+    header.header
+      .header__inner
+        = link_to "Hortavo", root_path, class: "header__brand"
+
+    main.main
+      - flash.each do |type, message|
+        div class="flash flash--#{type}"
+          = message
+
+      = yield
