@@ -147,6 +147,89 @@
           dt Days to maturity
           dd = @plant.days_to_maturity
 
+  details.detail-section open=true
+    summary Companion Plants
+    .detail-section__body
+      - if @good_companions.any?
+        h4.relationship-heading.relationship-heading--good Good companions
+        ul.relationship-list
+          - @good_companions.each do |cp|
+            li.relationship-list__item
+              - display_plant = cp.plant_id == @plant.id ? cp.companion_plant : cp.plant
+              - display_name_text = cp.plant_id == @plant.id ? cp.companion_name : cp.plant.display_name
+              - if display_plant
+                = link_to display_name_text, plant_path(display_plant), class: "relationship-list__link"
+              - else
+                span.relationship-list__placeholder = display_name_text
+                span.relationship-list__badge Not in database
+              - if cp.notes.present?
+                span.relationship-list__notes = cp.notes
+              - if cp.plant_id == @plant.id
+                = link_to "Remove", plant_companion_planting_path(@plant, cp), data: { turbo_method: :delete, turbo_confirm: "Remove this companion?" }, class: "btn btn--danger btn--small"
+
+      - if @bad_companions.any?
+        h4.relationship-heading.relationship-heading--bad Avoid
+        ul.relationship-list
+          - @bad_companions.each do |cp|
+            li.relationship-list__item
+              - display_plant = cp.plant_id == @plant.id ? cp.companion_plant : cp.plant
+              - display_name_text = cp.plant_id == @plant.id ? cp.companion_name : cp.plant.display_name
+              - if display_plant
+                = link_to display_name_text, plant_path(display_plant), class: "relationship-list__link"
+              - else
+                span.relationship-list__placeholder = display_name_text
+                span.relationship-list__badge Not in database
+              - if cp.notes.present?
+                span.relationship-list__notes = cp.notes
+              - if cp.plant_id == @plant.id
+                = link_to "Remove", plant_companion_planting_path(@plant, cp), data: { turbo_method: :delete, turbo_confirm: "Remove this companion?" }, class: "btn btn--danger btn--small"
+
+      - if @all_companions.empty?
+        p.empty-state No companion planting info yet.
+
+      .relationship-form
+        h4 Add companion
+        = form_with model: CompanionPlanting.new, url: plant_companion_plantings_path(@plant), class: "inline-form" do |f|
+          .inline-form__row data-controller="autocomplete" data-autocomplete-url-value=autocomplete_plants_path
+            .autocomplete
+              = f.text_field :companion_name, placeholder: "Plant name...", class: "form-control", data: { autocomplete_target: "input", action: "input->autocomplete#search" }
+              .autocomplete__dropdown data-autocomplete-target="dropdown"
+            .inline-form__field
+              = f.select :relationship, [["Good", "good"], ["Bad", "bad"]], {}, class: "form-control"
+            .inline-form__field
+              = f.text_field :notes, placeholder: "Notes (optional)", class: "form-control"
+            = f.submit "Add", class: "btn btn--primary btn--small"
+
+  details.detail-section
+    summary Succession Planting
+    .detail-section__body
+      - if @plant.succession_plantings.any?
+        p Plant after this:
+        ul.relationship-list
+          - @plant.succession_plantings.each do |sp|
+            li.relationship-list__item
+              - if sp.successor_plant
+                = link_to sp.successor_name, plant_path(sp.successor_plant), class: "relationship-list__link"
+              - else
+                span.relationship-list__placeholder = sp.successor_name
+                span.relationship-list__badge Not in database
+              - if sp.notes.present?
+                span.relationship-list__notes = sp.notes
+              = link_to "Remove", plant_succession_planting_path(@plant, sp), data: { turbo_method: :delete, turbo_confirm: "Remove this successor?" }, class: "btn btn--danger btn--small"
+      - else
+        p.empty-state No succession planting info yet.
+
+      .relationship-form
+        h4 Add successor
+        = form_with model: SuccessionPlanting.new, url: plant_succession_plantings_path(@plant), class: "inline-form" do |f|
+          .inline-form__row data-controller="autocomplete" data-autocomplete-url-value=autocomplete_plants_path
+            .autocomplete
+              = f.text_field :successor_name, placeholder: "Plant name...", class: "form-control", data: { autocomplete_target: "input", action: "input->autocomplete#search" }
+              .autocomplete__dropdown data-autocomplete-target="dropdown"
+            .inline-form__field
+              = f.text_field :notes, placeholder: "Notes (optional)", class: "form-control"
+            = f.submit "Add", class: "btn btn--primary btn--small"
+
   - if @plant.varieties.any?
     .detail-section
       .detail-section__body

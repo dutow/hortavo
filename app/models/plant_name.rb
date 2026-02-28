@@ -1,5 +1,6 @@
 class PlantName < ApplicationRecord
   include Nameable
+  include RelationshipResolver
 
   belongs_to :plant
 

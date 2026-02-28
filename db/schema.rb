@@ -10,15 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_28_131132) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_28_181712) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   # Custom types defined in this database.
   # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "companion_relationship", ["good", "bad"]
   create_enum "language", ["pt", "en", "hu", "la"]
   create_enum "sun_requirement", ["full_sun", "partial_shade", "full_shade"]
   create_enum "water_requirement", ["low", "medium", "high"]
+
+  create_table "companion_plantings", force: :cascade do |t|
+    t.bigint "plant_id", null: false
+    t.bigint "companion_plant_id"
+    t.string "companion_name", null: false
+    t.enum "relationship", null: false, enum_type: "companion_relationship"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["companion_plant_id"], name: "index_companion_plantings_on_companion_plant_id"
+    t.index ["plant_id", "companion_name"], name: "index_companion_plantings_on_plant_id_and_companion_name", unique: true
+    t.index ["plant_id"], name: "index_companion_plantings_on_plant_id"
+  end
 
   create_table "plant_families", force: :cascade do |t|
     t.text "description"
@@ -92,6 +106,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_28_131132) do
     t.index ["transplant_months"], name: "index_plants_on_transplant_months", using: :gin
   end
 
+  create_table "succession_plantings", force: :cascade do |t|
+    t.bigint "plant_id", null: false
+    t.bigint "successor_plant_id"
+    t.string "successor_name", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["plant_id", "successor_name"], name: "index_succession_plantings_on_plant_id_and_successor_name", unique: true
+    t.index ["plant_id"], name: "index_succession_plantings_on_plant_id"
+    t.index ["successor_plant_id"], name: "index_succession_plantings_on_successor_plant_id"
+  end
+
   create_table "varieties", force: :cascade do |t|
     t.bigint "plant_id", null: false
     t.text "description"
@@ -141,9 +167,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_28_131132) do
     t.index ["variety_id"], name: "index_variety_names_on_variety_id"
   end
 
+  add_foreign_key "companion_plantings", "plants"
+  add_foreign_key "companion_plantings", "plants", column: "companion_plant_id"
   add_foreign_key "plant_family_names", "plant_families"
   add_foreign_key "plant_names", "plants"
   add_foreign_key "plants", "plant_families"
+  add_foreign_key "succession_plantings", "plants"
+  add_foreign_key "succession_plantings", "plants", column: "successor_plant_id"
   add_foreign_key "varieties", "plants"
   add_foreign_key "variety_names", "varieties"
 end

@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   resources :plants, only: [:index, :show, :new, :create, :edit, :update] do
     collection do
       get :search
+      get :autocomplete
     end
     resources :names, controller: "plant_names", only: [:create, :destroy] do
       member do
@@ -25,6 +26,8 @@ Rails.application.routes.draw do
         end
       end
     end
+    resources :companion_plantings, only: [:create, :destroy]
+    resources :succession_plantings, only: [:create, :destroy]
   end
 
   root "pages#home"

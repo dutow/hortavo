@@ -11,8 +11,20 @@ class PlantsController < ApplicationController
   end
 
   def show
-    @plant = Plant.includes(:names, :plant_family, varieties: :names).find(params[:id])
+    @plant = Plant.includes(
+      :names, :plant_family,
+      varieties: :names,
+      companion_plantings: :companion_plant,
+      succession_plantings: :successor_plant
+    ).find(params[:id])
     @family = @plant.plant_family
+
+    @reverse_companions = CompanionPlanting.includes(:plant)
+      .where(companion_plant_id: @plant.id)
+
+    @all_companions = @plant.companion_plantings + @reverse_companions
+    @good_companions = @all_companions.select(&:relationship_good?)
+    @bad_companions = @all_companions.select(&:relationship_bad?)
   end
 
   def new
@@ -91,6 +103,21 @@ class PlantsController < ApplicationController
       .distinct
 
     render layout: false
+  end
+
+  def autocomplete
+    @query = params[:q].to_s.strip
+    @plants = if @query.present?
+      Plant.includes(:names)
+        .joins(:names)
+        .where("plant_names.name ILIKE ?", "%#{Plant.sanitize_sql_like(@query)}%")
+        .distinct
+        .limit(10)
+    else
+      Plant.none
+    end
+
+    render json: @plants.map { |p| { id: p.id, name: p.display_name } }
   end
 
   private

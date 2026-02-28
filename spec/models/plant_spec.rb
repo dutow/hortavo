@@ -24,6 +24,44 @@ RSpec.describe Plant, type: :model do
       plant = create(:plant, name: "Tomato")
       expect { plant.destroy! }.to change(PlantName, :count).by(-1)
     end
+
+    it "has many companion_plantings" do
+      plant = create(:plant)
+      create(:companion_planting, plant: plant, companion_name: "Basil")
+      expect(plant.companion_plantings.count).to eq(1)
+    end
+
+    it "has many succession_plantings" do
+      plant = create(:plant)
+      create(:succession_planting, plant: plant, successor_name: "Lettuce")
+      expect(plant.succession_plantings.count).to eq(1)
+    end
+
+    it "has many reverse_companion_plantings" do
+      plant = create(:plant, name: "Basil")
+      other = create(:plant, name: "Tomato")
+      create(:companion_planting, plant: other, companion_plant: plant, companion_name: "Basil")
+      expect(plant.reverse_companion_plantings.count).to eq(1)
+    end
+
+    it "has many reverse_succession_plantings" do
+      plant = create(:plant, name: "Lettuce")
+      other = create(:plant, name: "Tomato")
+      create(:succession_planting, plant: other, successor_plant: plant, successor_name: "Lettuce")
+      expect(plant.reverse_succession_plantings.count).to eq(1)
+    end
+
+    it "destroys associated companion_plantings when destroyed" do
+      plant = create(:plant)
+      create(:companion_planting, plant: plant, companion_name: "Basil")
+      expect { plant.destroy! }.to change(CompanionPlanting, :count).by(-1)
+    end
+
+    it "destroys associated succession_plantings when destroyed" do
+      plant = create(:plant)
+      create(:succession_planting, plant: plant, successor_name: "Lettuce")
+      expect { plant.destroy! }.to change(SuccessionPlanting, :count).by(-1)
+    end
   end
 
   describe "#display_name" do

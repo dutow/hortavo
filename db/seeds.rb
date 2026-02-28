@@ -80,3 +80,42 @@ black_beauty = cucumber.varieties.create!(days_to_maturity: 55, description: "Da
 black_beauty.names.create!(language: :en, name: "Black Beauty")
 
 puts "Seeded: #{PlantFamily.count} families, #{Plant.count} plants, #{Variety.count} varieties"
+
+# ── Plant Relationships ──────────────────────────
+
+tomato = Plant.joins(:names).find_by(plant_names: { name: "Tomato" })
+cucumber = Plant.joins(:names).find_by(plant_names: { name: "Cucumber" })
+
+if tomato && cucumber
+  # Companion plantings (some resolved, some placeholders)
+  CompanionPlanting.find_or_create_by!(plant: tomato, companion_name: "Basil") do |cp|
+    cp.relationship = :good
+    cp.notes = "Improves flavor, repels pests"
+  end
+
+  CompanionPlanting.find_or_create_by!(plant: tomato, companion_name: "Carrot") do |cp|
+    cp.relationship = :good
+    cp.notes = "Carrots loosen soil for tomato roots"
+  end
+
+  CompanionPlanting.find_or_create_by!(plant: tomato, companion_name: "Fennel") do |cp|
+    cp.relationship = :bad
+    cp.notes = "Inhibits tomato growth"
+  end
+
+  CompanionPlanting.find_or_create_by!(plant: cucumber, companion_name: "Tomato") do |cp|
+    cp.relationship = :good
+    cp.companion_plant = tomato
+  end
+
+  # Succession plantings
+  SuccessionPlanting.find_or_create_by!(plant: tomato, successor_name: "Lettuce") do |sp|
+    sp.notes = "Quick crop after summer tomatoes"
+  end
+
+  SuccessionPlanting.find_or_create_by!(plant: tomato, successor_name: "Spinach") do |sp|
+    sp.notes = "Cool season follow-up"
+  end
+
+  puts "Created plant relationships"
+end
