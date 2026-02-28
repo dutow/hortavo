@@ -1,0 +1,39 @@
+services:
+  db:
+    image: docker.io/library/postgres:18
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    env_file: .env
+    networks:
+      - hortavo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      DB_HOST: db
+    networks:
+      - hortavo
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  bundle_cache:
+
+networks:
+  hortavo:
+    driver: bridge
