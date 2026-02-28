@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Plant Create", type: :system do
   before do
-    driven_by :selenium_chrome_headless
+    driven_by :selenium_firefox_headless
   end
 
   it "creates a new plant with a new family" do

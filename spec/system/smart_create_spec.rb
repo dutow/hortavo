@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Smart Create", type: :system do
   before do
-    driven_by :selenium_chrome_headless
+    driven_by :selenium_firefox_headless
   end
 
   let!(:family) { create(:plant_family, name: "Solanaceae", name_language: :la) }

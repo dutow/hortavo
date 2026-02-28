@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Name Management", type: :system do
   before do
-    driven_by :selenium_chrome_headless
+    driven_by :selenium_firefox_headless
   end
 
   it "adds a name to a plant from the edit page" do

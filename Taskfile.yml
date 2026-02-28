@@ -68,21 +68,24 @@ tasks:
   db:reset:
     desc: Drop, create, migrate, and seed
     cmds:
+      - "{{.COMPOSE_CMD}} up -d"
       - "{{.COMPOSE_CMD}} stop web"
       - "{{.COMPOSE_CMD}} exec db dropdb -U hortavo --if-exists hortavo_development"
       - "{{.COMPOSE_CMD}} exec db dropdb -U hortavo --if-exists hortavo_test"
       - "{{.COMPOSE_CMD}} start web"
-      - "{{.COMPOSE_CMD}} exec web rails db:setup"
+      - task: db:setup
 
   db:setup:
     desc: Create, migrate, and seed (first time)
     cmds:
-      - "{{.COMPOSE_CMD}} exec web rails db:setup"
+      - "{{.COMPOSE_CMD}} exec web rails db:create"
+      - "{{.COMPOSE_CMD}} exec web rails db:migrate db:seed"
+      - "{{.COMPOSE_CMD}} exec web rails db:migrate RAILS_ENV=test"
 
   test:
     desc: Run RSpec test suite
     cmds:
-      - "{{.COMPOSE_CMD}} exec web bundle exec rspec {{.CLI_ARGS}}"
+      - "{{.COMPOSE_CMD}} exec -e RAILS_ENV=test web bundle exec rspec {{.CLI_ARGS}}"
 
   setup:
     desc: First-time full setup (build + db:setup)

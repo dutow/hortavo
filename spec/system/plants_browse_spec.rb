@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Plants Browse", type: :system do
   before do
-    driven_by :selenium_chrome_headless
+    driven_by :selenium_firefox_headless
 
     family = create(:plant_family, name: "Solanaceae", name_language: :la)
     create(:plant, plant_family: family, name: "Tomato", name_language: :en)

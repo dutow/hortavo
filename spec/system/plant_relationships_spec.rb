@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Plant Relationships", type: :system do
   before do
-    driven_by :selenium_chrome_headless
+    driven_by :selenium_firefox_headless
   end
 
   let!(:tomato) { create(:plant, name: "Tomato") }
