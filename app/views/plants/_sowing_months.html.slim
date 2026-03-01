@@ -1,0 +1,17 @@
+- if local_assigns[:variety]
+  - indoor = variety.effective_indoor_sow_months || []
+  - outdoor = variety.effective_outdoor_sow_months || []
+- else
+  - indoor = plant.indoor_sow_months || []
+  - outdoor = plant.outdoor_sow_months || []
+- if indoor.any? || outdoor.any?
+  .sowing-bar
+    - (1..12).each do |month|
+      - if indoor.include?(month)
+        span.sowing-bar__month.sowing-bar__month--indoor title="#{Date::ABBR_MONTHNAMES[month]} (indoor)"
+          = Date::ABBR_MONTHNAMES[month][0]
+      - elsif outdoor.include?(month)
+        span.sowing-bar__month.sowing-bar__month--outdoor title="#{Date::ABBR_MONTHNAMES[month]} (outdoor)"
+          = Date::ABBR_MONTHNAMES[month][0]
+      - else
+        span.sowing-bar__month

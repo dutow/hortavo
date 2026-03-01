@@ -18,6 +18,8 @@
           =<> name.name
           | &nbsp;
 
+    = render "tags", plant: @plant
+
   - if @plant.description.present?
     .detail-section
       .detail-section__body

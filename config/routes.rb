@@ -28,6 +28,13 @@ Rails.application.routes.draw do
     end
     resources :companion_plantings, only: [:create, :destroy]
     resources :succession_plantings, only: [:create, :destroy]
+    resources :plant_tags, only: [:create, :destroy]
+  end
+
+  resources :tags, only: [] do
+    collection do
+      get :autocomplete
+    end
   end
 
   root "pages#home"

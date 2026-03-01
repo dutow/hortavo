@@ -25,3 +25,12 @@ section.welcome-features
     .card.welcome-card.welcome-card--calendar
       h3.welcome-card__title Seasonal Calendar
       p.welcome-card__text Know what to sow, transplant, and harvest each month in Anadia.
+
+- if @tags_with_counts.any?
+  section.welcome-features
+    h2.welcome-features__heading Browse by tag
+    .tag-summary
+      - @tags_with_counts.each do |tag|
+        = link_to plants_path(tag: tag.name), class: "tag-summary__item" do
+          span.tag-summary__name = tag.name
+          span.tag-summary__count = tag.plants_count

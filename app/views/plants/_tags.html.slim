@@ -1,0 +1,14 @@
+.plant-detail__tags
+  .tag-list
+    - plant.plant_tags.includes(:tag).joins(:tag).order("tags.name").each do |plant_tag|
+      span.tag-chip
+        = plant_tag.tag.name
+        = link_to "\u00D7", plant_plant_tag_path(plant, plant_tag), data: { turbo_method: :delete, turbo_confirm: "Remove tag '#{plant_tag.tag.name}'?" }, class: "tag-chip__remove"
+
+  .tag-add-form
+    = form_with url: plant_plant_tags_path(plant), class: "inline-form" do |f|
+      .inline-form__row data-controller="autocomplete" data-autocomplete-url-value=autocomplete_tags_path
+        .autocomplete
+          = f.text_field "tag[name]", placeholder: "Add tag...", class: "form-control", data: { autocomplete_target: "input", action: "input->autocomplete#search" }
+          .autocomplete__dropdown data-autocomplete-target="dropdown"
+        = f.submit "Add", class: "btn btn--primary btn--small"

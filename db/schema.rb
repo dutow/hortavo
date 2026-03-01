@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_02_28_181712) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_01_101327) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -63,6 +63,16 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_28_181712) do
     t.index ["plant_id", "language", "name"], name: "idx_plant_names_unique", unique: true
     t.index ["plant_id", "language"], name: "idx_plant_names_primary", unique: true, where: "(is_primary = true)"
     t.index ["plant_id"], name: "index_plant_names_on_plant_id"
+  end
+
+  create_table "plant_tags", force: :cascade do |t|
+    t.bigint "plant_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["plant_id", "tag_id"], name: "index_plant_tags_on_plant_id_and_tag_id", unique: true
+    t.index ["plant_id"], name: "index_plant_tags_on_plant_id"
+    t.index ["tag_id"], name: "index_plant_tags_on_tag_id"
   end
 
   create_table "plants", force: :cascade do |t|
@@ -118,6 +128,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_28_181712) do
     t.index ["successor_plant_id"], name: "index_succession_plantings_on_successor_plant_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((name)::text)", name: "index_tags_on_lower_name", unique: true
+  end
+
   create_table "varieties", force: :cascade do |t|
     t.bigint "plant_id", null: false
     t.text "description"
@@ -171,6 +188,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_02_28_181712) do
   add_foreign_key "companion_plantings", "plants", column: "companion_plant_id"
   add_foreign_key "plant_family_names", "plant_families"
   add_foreign_key "plant_names", "plants"
+  add_foreign_key "plant_tags", "plants"
+  add_foreign_key "plant_tags", "tags"
   add_foreign_key "plants", "plant_families"
   add_foreign_key "succession_plantings", "plants"
   add_foreign_key "succession_plantings", "plants", column: "successor_plant_id"

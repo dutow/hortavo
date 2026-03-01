@@ -1,9 +1,12 @@
 class PlantsController < ApplicationController
   def index
-    @families = if params[:q].present?
-      search_families(params[:q])
+    @selected_tags = params[:tag].to_s.split(",").map(&:strip).reject(&:blank?)
+    @available_tags = Tag.joins(:plant_tags).distinct.order(:name)
+
+    @families = if params[:q].present? || @selected_tags.any?
+      filtered_families(params[:q], @selected_tags)
     else
-      PlantFamily.includes(plants: :names, names: [])
+      PlantFamily.includes(plants: [:names, varieties: :names], names: [])
         .joins(:plants)
         .distinct
         .order(:id)
@@ -12,7 +15,7 @@ class PlantsController < ApplicationController
 
   def show
     @plant = Plant.includes(
-      :names, :plant_family,
+      :names, :plant_family, :tags,
       varieties: :names,
       companion_plantings: :companion_plant,
       succession_plantings: :successor_plant
@@ -137,29 +140,39 @@ class PlantsController < ApplicationController
     )
   end
 
-  def search_families(query)
-    terms = query.split.map { |t| "%#{t}%" }
+  def filtered_families(query, tag_names)
+    plant_scope = Plant.all
 
-    plant_ids = PlantName.where(
-      terms.map { "plant_names.name ILIKE ?" }.join(" OR "), *terms
-    ).select(:plant_id)
+    if query.present?
+      terms = query.split.map { |t| "%#{t}%" }
 
-    variety_plant_ids = VarietyName.joins(variety: :plant).where(
-      terms.map { "variety_names.name ILIKE ?" }.join(" OR "), *terms
-    ).select("plants.id")
+      plant_ids = PlantName.where(
+        terms.map { "plant_names.name ILIKE ?" }.join(" OR "), *terms
+      ).select(:plant_id)
 
-    family_ids_by_name = PlantFamilyName.where(
-      terms.map { "plant_family_names.name ILIKE ?" }.join(" OR "), *terms
-    ).select(:plant_family_id)
+      variety_plant_ids = VarietyName.joins(variety: :plant).where(
+        terms.map { "variety_names.name ILIKE ?" }.join(" OR "), *terms
+      ).select("plants.id")
 
-    combined_plant_ids = Plant.where(id: plant_ids)
-      .or(Plant.where(id: variety_plant_ids))
-      .or(Plant.where(plant_family_id: family_ids_by_name))
-      .select(:id)
+      family_ids_by_name = PlantFamilyName.where(
+        terms.map { "plant_family_names.name ILIKE ?" }.join(" OR "), *terms
+      ).select(:plant_family_id)
 
-    PlantFamily.includes(plants: :names, names: [])
+      plant_scope = plant_scope.where(id: plant_ids)
+        .or(Plant.where(id: variety_plant_ids))
+        .or(Plant.where(plant_family_id: family_ids_by_name))
+    end
+
+    if tag_names.any?
+      tag_names.each do |tag_name|
+        tag_plant_ids = PlantTag.joins(:tag).where(tags: { name: tag_name }).select(:plant_id)
+        plant_scope = plant_scope.where(id: tag_plant_ids)
+      end
+    end
+
+    PlantFamily.includes(plants: [:names, varieties: :names], names: [])
       .joins(:plants)
-      .where(plants: { id: combined_plant_ids })
+      .where(plants: { id: plant_scope.select(:id) })
       .distinct
       .order(:id)
   end

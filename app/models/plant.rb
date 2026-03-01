@@ -7,6 +7,8 @@ class Plant < ApplicationRecord
   has_many :succession_plantings, dependent: :destroy
   has_many :reverse_companion_plantings, class_name: "CompanionPlanting", foreign_key: :companion_plant_id, dependent: :nullify
   has_many :reverse_succession_plantings, class_name: "SuccessionPlanting", foreign_key: :successor_plant_id, dependent: :nullify
+  has_many :plant_tags, dependent: :destroy
+  has_many :tags, through: :plant_tags
 
   enum :sun_requirement, { full_sun: "full_sun", partial_shade: "partial_shade", full_shade: "full_shade" }, prefix: true
   enum :water_requirement, { low: "low", medium: "medium", high: "high" }, prefix: true

@@ -119,3 +119,37 @@ if tomato && cucumber
 
   puts "Created plant relationships"
 end
+
+# ── Tags ──────────────────────────────────────────
+Tag.destroy_all
+
+tag_names = %w[
+  vegetable fruit herb flower green-manure
+  leafy root bulb legume
+  perennial annual biennial climbing ground-cover
+  nitrogen-fixer pollinator-friendly pest-repellent drought-tolerant fast-growing
+  salad preserving microgreen
+]
+
+tag_names.each { |name| Tag.find_or_create_by!(name: name) }
+puts "Seeded: #{Tag.count} tags"
+
+# Assign tags to seed plants
+tomato = Plant.joins(:names).find_by(plant_names: { name: "Tomato" })
+cucumber = Plant.joins(:names).find_by(plant_names: { name: "Cucumber" })
+
+if tomato
+  %w[vegetable fruit annual].each do |tag_name|
+    tag = Tag.find_by!(name: tag_name)
+    PlantTag.find_or_create_by!(plant: tomato, tag: tag)
+  end
+  puts "Tagged Tomato"
+end
+
+if cucumber
+  %w[vegetable fruit annual climbing].each do |tag_name|
+    tag = Tag.find_by!(name: tag_name)
+    PlantTag.find_or_create_by!(plant: cucumber, tag: tag)
+  end
+  puts "Tagged Cucumber"
+end

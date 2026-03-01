@@ -332,74 +332,110 @@ a:hover { color: var(--color-primary-light); text-decoration: underline; }
   box-shadow: 0 0 0 2px var(--color-sage-light);
 }
 
-.family-group {
-  margin-bottom: var(--spacing-md);
+.plants-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
-.family-group__header {
-  padding: var(--spacing-md) var(--spacing-lg);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  list-style: none;
-}
-
-.family-group__header::-webkit-details-marker { display: none; }
-
-.family-group__header::before {
-  content: "\25B6";
-  font-size: 0.7rem;
-  margin-right: var(--spacing-sm);
-  transition: transform 0.2s ease;
-  color: var(--color-text-light);
-}
-
-details[open] > .family-group__header::before {
-  transform: rotate(90deg);
-}
-
-.family-group__name {
-  font-size: 1.1rem;
-  margin: 0;
-}
-
-.family-group__count {
-  font-size: 0.85rem;
-  color: var(--color-text-light);
-}
-
-.family-group__plants {
-  padding: 0 var(--spacing-lg) var(--spacing-md);
-}
-
-.plant-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.plants-table__th {
+  text-align: left;
   padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  color: var(--color-text);
-  transition: background 0.15s ease;
-}
-
-.plant-row:hover {
-  background: var(--color-bg);
-  text-decoration: none;
-  color: var(--color-text);
-}
-
-.plant-row__name {
-  font-weight: 500;
-}
-
-.plant-row__meta {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.plants-table__family-row td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plants-table tbody tr:first-child.plants-table__family-row td {
+  border-top: none;
+}
+
+.plants-table__family-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.plants-table__family-count {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-left: var(--spacing-sm);
+}
+
+.plants-table__row:hover {
+  background: var(--color-bg);
+}
+
+.plants-table__cell {
+  padding: var(--spacing-xs) var(--spacing-md);
+  vertical-align: middle;
+}
+
+.plants-table__plant-link {
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.plants-table__plant-link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.plants-table__variety-link {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  text-decoration: none;
+}
+
+.plants-table__variety-link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Compact sowing month bar */
+
+.sowing-bar {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.sowing-bar__month {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 20px;
+  font-size: 0.6rem;
+  border-radius: 2px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: transparent;
+}
+
+.sowing-bar__month--indoor {
+  background: #E8D5E8;
+  border-color: #C09AC0;
+  color: #7B4F7B;
+}
+
+.sowing-bar__month--outdoor {
+  background: var(--color-sage-light);
+  border-color: var(--color-sage);
+  color: var(--color-sage-dark, #4A6741);
 }
 
 .empty-state {
@@ -997,4 +1033,144 @@ fieldset legend {
 
 .autocomplete__option:hover {
   background: var(--color-surface);
+}
+
+/* ── Tags ─────────────────────────────────────── */
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-sage-light);
+  color: var(--color-primary-dark);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tag-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--color-text-light);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.tag-chip__remove:hover {
+  background: var(--color-accent-light);
+  color: var(--color-bg);
+}
+
+.tag-add-form {
+  margin-top: var(--spacing-sm);
+}
+
+.tag-add-form .inline-form__row {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.tag-add-form .form-control {
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Tag filter on index page */
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.tag-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  transition: all 0.15s ease;
+}
+
+.tag-filter:hover {
+  border-color: var(--color-sage);
+  background: var(--color-sage-light);
+  text-decoration: none;
+  color: var(--color-primary-dark);
+}
+
+.tag-filter--active {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
+}
+
+.tag-filter--active:hover {
+  background: var(--color-primary-light);
+  color: var(--color-bg);
+}
+
+/* Dashboard tag summary */
+
+.tag-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.tag-summary__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color 0.15s ease;
+}
+
+.tag-summary__item:hover {
+  border-color: var(--color-sage);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.tag-summary__name {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.tag-summary__count {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  background: var(--color-bg);
+  padding: 1px 8px;
+  border-radius: 10px;
 }

@@ -62,6 +62,20 @@ RSpec.describe Plant, type: :model do
       create(:succession_planting, plant: plant, successor_name: "Lettuce")
       expect { plant.destroy! }.to change(SuccessionPlanting, :count).by(-1)
     end
+
+    it "has many tags through plant_tags" do
+      plant = create(:plant)
+      tag = Tag.create!(name: "vegetable")
+      PlantTag.create!(plant: plant, tag: tag)
+      expect(plant.tags).to include(tag)
+    end
+
+    it "destroys associated plant_tags when destroyed" do
+      plant = create(:plant)
+      tag = Tag.create!(name: "vegetable")
+      PlantTag.create!(plant: plant, tag: tag)
+      expect { plant.destroy! }.to change(PlantTag, :count).by(-1)
+    end
   end
 
   describe "#display_name" do

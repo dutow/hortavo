@@ -1,10 +1,22 @@
-details.family-group open=true
-  summary.family-group__header
-    h2.family-group__name = family.display_name
-    span.family-group__count = pluralize(family.plants.size, "plant")
-  .family-group__plants
-    - family.plants.each do |plant|
-      = link_to plant_path(plant), class: "plant-row", data: { turbo_frame: "_top" } do
-        .plant-row__name = plant.display_name
-        .plant-row__meta
-          span = pluralize(plant.varieties.size, "variety")
+tr.plants-table__family-row
+  td colspan="3"
+    span.plants-table__family-name = family.display_name
+    span.plants-table__family-count = pluralize(family.plants.size, "plant")
+- family.plants.each do |plant|
+  - if plant.varieties.any?
+    - plant.varieties.each_with_index do |variety, i|
+      tr.plants-table__row
+        td.plants-table__cell
+          - if i == 0
+            = link_to plant.display_name, plant_path(plant), class: "plants-table__plant-link", data: { turbo_frame: "_top" }
+        td.plants-table__cell
+          = link_to variety.display_name, plant_variety_path(plant, variety), class: "plants-table__variety-link", data: { turbo_frame: "_top" }
+        td.plants-table__cell
+          = render "sowing_months", plant: plant, variety: variety
+  - else
+    tr.plants-table__row
+      td.plants-table__cell
+        = link_to plant.display_name, plant_path(plant), class: "plants-table__plant-link", data: { turbo_frame: "_top" }
+      td.plants-table__cell
+      td.plants-table__cell
+        = render "sowing_months", plant: plant
