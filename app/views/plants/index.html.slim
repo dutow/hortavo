@@ -1,7 +1,9 @@
 .plants-browse
   .plants-browse__header
     h1 Plants
-    = link_to "Add new", new_plant_path, class: "btn btn--primary"
+    .plants-browse__actions
+      = link_to "Add with AI", new_llm_variety_path, class: "btn btn--primary"
+      = link_to "Add manually", new_plant_path, class: "btn btn--secondary"
 
   .plants-browse__search
     = form_with url: plants_path, method: :get, data: { turbo_frame: "plants_list" } do |f|

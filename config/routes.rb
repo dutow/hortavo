@@ -37,5 +37,7 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :llm_varieties, only: [:new, :create]
+
   root "pages#home"
 end

@@ -1,0 +1,13 @@
+h1 Add variety with AI
+
+p Enter a plant and variety name in any language. The AI will identify the plant family, species, and variety, then populate all growing data for your climate.
+p.hint Examples: "Tomato San Marzano", "Pepino Black Beauty", "Paradicsom Costoluto"
+
+= form_with url: llm_varieties_path, method: :post do |f|
+  .form-group
+    = f.label :query, "Plant and variety name"
+    = f.text_field :query, autofocus: true, placeholder: "e.g. Cucumber Black Beauty"
+
+  .form-actions
+    = f.submit "Create with AI", class: "btn btn--primary"
+    = link_to "Manual entry", plants_path, class: "btn btn--secondary"

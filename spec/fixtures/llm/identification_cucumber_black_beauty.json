@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "family": {
+    "en": "Cucurbitaceae",
+    "pt": "Cucurbitáceas",
+    "hu": "Tökfélék",
+    "la": "Cucurbitaceae"
+  },
+  "plant": {
+    "en": "Cucumber",
+    "pt": "Pepino",
+    "hu": "Uborka",
+    "la": "Cucumis sativus"
+  },
+  "variety": {
+    "en": "Black Beauty",
+    "pt": null,
+    "hu": null
+  },
+  "tags": ["fruit", "vine"]
+}

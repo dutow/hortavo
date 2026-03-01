@@ -769,7 +769,7 @@ details.detail-section[open] > summary::before {
   resize: vertical;
 }
 
-.form-group .hint {
+.hint {
   font-size: 0.8rem;
   color: var(--color-text-light);
   margin-top: 2px;

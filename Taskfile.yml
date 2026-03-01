@@ -87,6 +87,11 @@ tasks:
     cmds:
       - "{{.COMPOSE_CMD}} exec -e RAILS_ENV=test web bundle exec rspec {{.CLI_ARGS}}"
 
+  llm:add:
+    desc: Add a plant variety using AI (e.g. task llm:add -- "Cucumber Black Beauty")
+    cmds:
+      - '{{.COMPOSE_CMD}} exec web ruby scripts/llm_add_variety.rb {{.CLI_ARGS}}'
+
   setup:
     desc: First-time full setup (build + db:setup)
     cmds:

@@ -1,0 +1,21 @@
+{
+  "error": "'Black Beauty' is a courgette/zucchini (Cucurbita pepo) variety, not a cucumber (Cucumis sativus) variety. Did you mean 'Courgette Black Beauty'?",
+  "family": {
+    "en": null,
+    "pt": null,
+    "hu": null,
+    "la": null
+  },
+  "plant": {
+    "en": null,
+    "pt": null,
+    "hu": null,
+    "la": null
+  },
+  "variety": {
+    "en": null,
+    "pt": null,
+    "hu": null
+  },
+  "tags": []
+}
